@@ -74,11 +74,11 @@ operation_sequence * read_operation_sequence(char fname[200]){
       if(os->has_feedback){
         if(os->has_indexes){
           for(g = 0; g < os->num_operations; g++){
-            n = fscanf(fp, "%ld %ld %d %ld", &os->operation[g], &os->key[g], &os->expected_result[g], &os->index[g]);
+            n = fscanf(fp, "%lld %lld %d %lld", &os->operation[g], &os->key[g], &os->expected_result[g], &os->index[g]);
           }
         }else{
           for(g = 0; g < os->num_operations; g++){
-            n = fscanf(fp, "%ld %ld %d", &os->operation[g], &os->key[g], &os->expected_result[g]);
+            n = fscanf(fp, "%lld %lld %d", &os->operation[g], &os->key[g], &os->expected_result[g]);
           }
         }
       }else{
@@ -87,7 +87,7 @@ operation_sequence * read_operation_sequence(char fname[200]){
           exit(EXIT_FAILURE);
         }else{
           for(g = 0; g < os->num_operations; g++){
-            n = fscanf(fp, "%ld %ld", &os->operation[g], &os->key[g]);
+            n = fscanf(fp, "%lld %lld", &os->operation[g], &os->key[g]);
           }
         }
       }
